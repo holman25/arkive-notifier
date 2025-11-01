@@ -1,0 +1,23 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: .docker/php/Dockerfile
+    container_name: arkive-notifier-app
+    volumes:
+      - ./app:/var/www/html
+    env_file:
+      - ./app/.env
+    restart: unless-stopped
+
+  web:
+    image: nginx:1.25
+    container_name: arkive-notifier-web
+    ports:
+      - "8085:80"
+    volumes:
+      - ./app:/var/www/html
+      - ./dotfiles/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    restart: unless-stopped
