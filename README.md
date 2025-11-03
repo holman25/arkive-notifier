@@ -45,6 +45,7 @@ Modifique el .env creado en el apartado DB con las variables que tenga en su maq
 ### 3) Levantar servicios
 ```bash
 docker compose up -d --build
+docker compose exec app composer install
 ```
 
 ### 4) Configurar Laravel dentro del contenedor
